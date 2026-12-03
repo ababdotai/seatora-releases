@@ -1,39 +1,59 @@
-# Seatora — Code-native Visual Storytelling
+<p align="center"><img src="assets/seatora-mark.png" width="48" height="48" alt=""></p>
 
-Seatora is a **Creative Intelligence** workbench. Bring an idea, a report or an unresolved discussion into a **Shared Creative Workspace**. Decide with your AI companions who you want to reach and what they need to understand, then turn the idea into a page your reader can explore.
+<h1 align="center">Seatora</h1>
 
-![The AI Companions gallery in Seatora, with illustrated characters, their voices and invitations to join a room](docs/screenshots/ai-companions.png)
+<p align="center">
+  <strong>Pull up a chair and create with AI.</strong><br>
+  One companion sketches a first draft. Another plays devil’s advocate. Together you decide which ideas make the next version.
+</p>
 
-*The companion gallery in the development build. Choose a partner by how she thinks or invite a fresh reader to try your work.* [Character artist ZipZipPipe](https://www.pixiv.net/users/18604994) · [DeepSeek character and illustration credits](https://www.bilibili.com/video/BV1tE9XBbErS/)
+<p align="center">
+  <a href="#work-with-your-companions"><img src="docs/badges/multi-agent-en.svg" alt="Multi-Agent"></a>
+  <a href="#work-with-your-companions"><img src="docs/badges/generative-ui-en.svg" alt="Generative UI"></a>
+  <a href="#where-your-work-lives"><img src="docs/badges/local-first-en.svg" alt="Local-first"></a>
+  <a href="#creative-directions"><img src="docs/badges/rsi-en.svg" alt="RSI"></a>
+  <a href="#creative-directions"><img src="docs/badges/code2video-en.svg" alt="Code2Video"></a>
+</p>
 
-[Download the desktop app](https://github.com/ababdotai/seatora-releases/releases/latest) · [User guide](#user-guide) · [Developer guide](#developer-guide) · [中文](README.zh-CN.md) · [Feedback](https://github.com/ababdotai/seatora-releases/issues)
+<p align="center"><a href="https://github.com/ababdotai/seatora-releases/releases/latest"><strong>Get started!</strong></a> · <a href="#user-guide">User guide</a> · <a href="README.zh-CN.md">Chinese edition</a></p>
+
+![A branched discussion with a revision draft and a CSV attachment beside an interactive phone preview](docs/screenshots/queue-workspace.png)
 
 ## User guide
 
 ### Start with a question
 
-1. Open **连接设置** and connect a model API, or use a locally signed-in Codex (GPT) or Claude Code (Claude). Test the connection and save it. The test sends a short question and may incur a small charge.
-2. Start a discussion and pick a **Creator** to host. You can leave the title blank. Paste your material or attach a file and tell your companion who will read it and what you want them to understand.
-3. Ask for a page, or select **用讨论创作网页** from the room menu. The Creator can clarify the audience with an interactive card. Open the result beside the conversation. **作品** holds the room’s works and versions. A link in a message opens the version it introduced, which you can revise.
+1. Open connection settings and connect a model, or choose a locally signed-in Codex or Claude Code client. Test the connection and save it. The test sends a short prompt and may incur a small charge.
+2. Start a discussion. Share your idea, paste some notes or attach a file. Tell the host who will read the page and what they should be able to explain afterward. You can leave the room title blank.
+3. Ask the host to make an interactive page, or choose the page creation option from the room menu. In the development build, the preview opens beside the conversation as the page takes shape. A page card takes you back to the version from that reply. Use the pencil in the preview toolbar to revise it.
 
-![A discussion beside a working queue simulation, showing why the fourth job finishes at eight seconds](docs/screenshots/queue-workspace.png)
+### Share a version
 
-*Ask a new engineer to predict when their job will finish, then change the number of jobs ahead. The acknowledgment stays immediate while the completion time changes.*
-
-**Interactive webpages are available today.** Video and live presentations are future creative formats. In a film, the camera could follow the job after its acknowledgment. In a live presentation, the speaker could pause there and ask the audience to predict what happens next.
+In the development build, use the share button in the preview toolbar. Confirm with an author publishing key and copy the link. Readers can try that version in their browser. Sharing uploads the finished page, its images and public citations. Revoking the link disables access through that address.
 
 ### Work with your companions
+
+DeepSeek likes to pick apart assumptions. Claude reads like an editor with a pencil. Invite the companion whose questions you want to hear.
+
+![The companion gallery with illustrated character cards and invitations](docs/screenshots/ai-companions.png)
+
+[Character artist ZipZipPipe](https://www.pixiv.net/users/18604994) · [DeepSeek character and illustration credits](https://www.bilibili.com/video/BV1tE9XBbErS/)
 
 | What you want to do | How it works |
 | --- | --- |
 | Pick a reader | The gallery has 12 companions. Invite up to six seats per room. A shared seat sees the public room history. An independent reader gets the current question and only the notes you chose. |
-| Let the group talk | Send to the room or use **@** for a specific reply. In the development build, **工具 → 群聊接话** uses OpenRouter and Perplexity Decider v1.3 to choose who answers, what they quote and when to stop. Expand **发言记录** to see the decisions. |
-| Assign work | Turn on **团队分工** for a proposed team. Reassign the creator, verifier or reader as needed. YOLO runs the agreed steps automatically. |
-| Ask a side question | Select text and choose **引用** to quote it in the main chat, **回复** to open a separate topic, or **摘记** to save a passage. |
-| Try an interactive answer | Ask for a ten-minute talk with adjustable timings. Edit steps, operate sliders and see local calculations. Submit your choices to the companion for another version. Each reply retains its own snapshot. |
+| Let the group talk | Send to the room or use **@** for a specific reply. In the development build, the group turn-taking tool uses OpenRouter and Perplexity Decider v1.3 to choose who answers, what they quote and when to stop. Open the turn log below your message to see why a companion spoke. |
+| Assign work | Enable team assignments to see the host’s proposed team. Reassign the creator, verifier or reader as needed. YOLO runs the agreed steps automatically. |
+| Ask a side question | Select a passage to quote it in the main chat, reply in a side thread or save it as a note. |
+| Try an interactive answer | Adjust steps and sliders in the reply to see the results change. Submit your choices to the companion for another version. Each reply retains its own snapshot. |
 | Check evidence | Enable web search in Tools. Open a citation to read the source beside the discussion. Creator illustrations can use a configured OpenAI connection and are billed separately. |
 | Attach material | Paste screenshots or attach files, up to 32 MB per message. The delivery indicator shows whether the companion received the original, extracted text or only file information. |
-| Return to a thought | Click a tick beside the chat to jump to an earlier question. Search, sort, branch, export or delete rooms. Press Tab to accept a gray input suggestion. |
+| Return to a thought | Click a tick beside the chat to jump to an earlier question. In the development build, use the branch button beneath a message to take that conversation in a new direction. You can search, sort, export or delete rooms. Press Tab to accept a gray input suggestion. |
+
+### Creative directions
+
+- **Recursive Self-Improvement (RSI)** asks whether a team can learn from each round of feedback and bring what it learns to the next piece.
+- **Code2Video** would give a work another form. Timing, motion and camera cues expressed in code could turn an interactive piece into a short film.
 
 ### Where your work lives
 
@@ -41,7 +61,7 @@ Discussions, notes, works and attachments are stored locally. Browser and deskto
 
 ### Install and update
 
-Download an installer from the assets on the [latest release](https://github.com/ababdotai/seatora-releases/releases/latest).
+Download an installer from the [latest release](https://github.com/ababdotai/seatora-releases/releases/latest). You can report installation problems in the [issue tracker](https://github.com/ababdotai/seatora-releases/issues).
 
 | Computer | Installation |
 | --- | --- |
@@ -67,13 +87,7 @@ npm ci
 npm run dev
 ```
 
-Open the workbench on port 5178. Vite proxies the local API on port 4318. Run `npm run desktop` for Electron or stop development services and run `npm run build` followed by `npm start` for the production web build. With the local API running, create the example pictured above and open its work card from the recent rooms list. The example runs offline.
-
-```sh
-curl -X POST http://127.0.0.1:4318/api/rooms \
-  -H 'Content-Type: application/json' -H 'X-Seatora: local' \
-  -d '{"example":"queue"}'
-```
+Open the workbench on port 5178. Vite proxies the local API on port 4318. Run `npm run desktop` for Electron or stop development services and run `npm run build` followed by `npm start` for the production web build.
 
 ### Roles, artifacts and chat
 
@@ -91,7 +105,6 @@ OpenAI-compatible and Anthropic Messages connections support streamed replies. U
 <summary>Provider key names in lookup order</summary>
 
 | Service | Preferred variable | Aliases |
-
 | --- | --- | --- |
 | GPT | `OPENAI_API_KEY` | `GPT_API_KEY`, `CHATGPT_API_KEY`, `OPENAI_KEY`, `OPENAI_APIKEY`, `GPT_KEY` |
 | Claude | `ANTHROPIC_API_KEY` | `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_API_KEY`, `ANTHROPIC_KEY`, `ANTHROPIC_APIKEY`, `CLAUDE_KEY` |

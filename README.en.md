@@ -1,1 +1,1 @@
-[Read the English Seatora guide](README.md) · [中文](README.zh-CN.md)
+[Read the English guide](README.md) · [Chinese edition](README.zh-CN.md)
