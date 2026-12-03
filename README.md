@@ -1,64 +1,45 @@
-<div align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/seatora.png">
-    <img src="assets/seatora-studio.gif" width="144" height="144" alt="Three AI makers drawing a mountain, sun and hillside together">
-  </picture>
-  <h1>Seatora</h1>
-  <p><strong>Turn a discussion into a webpage your reader can actually try.</strong></p>
-  <p>macOS · Windows &nbsp;｜&nbsp; Local-first &nbsp;｜&nbsp; Bring your own AI</p>
-  <p><a href="https://github.com/ababdotai/seatora-releases/releases/latest">Download</a> · <a href="#getting-started">Getting started</a> · <a href="https://github.com/ababdotai/seatora-releases/issues">Feedback</a> · <a href="README.zh-CN.md">中文</a></p>
-</div>
+# Seatora — Code-native Visual Storytelling
 
-## What you can do in v0.1.8
+Seatora is a **Creative Intelligence** workbench. Bring an idea, a report or an unresolved discussion into a **Shared Creative Workspace**. Decide with your AI companions who you want to reach and what they need to understand, then turn the idea into a page your reader can explore.
 
-- **Follow a point through a group discussion.** Invite two companions and ask one to explain a claim and the other to test it with an example. A reply can quote a specific phrase. Click the quote to jump to the original. A companion with nothing to add can leave a quiet acknowledgment beneath it.
-- **Choose where a follow-up belongs.** Select a passage and choose **引用** to bring it into the main chat, **回复** to ask about it in a side thread, or **摘记** to save it. Use the tick marks along the left edge to jump back to an earlier question. Press **Tab** to accept a gray input suggestion when it says what you had in mind.
-- **Check a source while reading.** Search results appear above the reply in the order they were found. Open a citation or a link from the conversation to read it in the built-in browser on the right.
-- **Organize recent discussions.** Sort by activity, creation date or title. Filter the list, select the matching rooms, and export them as Markdown or review their titles before deleting them.
+![The AI Companions gallery in Seatora, with illustrated characters, their voices and invitations to join a room](docs/screenshots/ai-companions.png)
 
-These features are available in the [v0.1.8 desktop release](https://github.com/ababdotai/seatora-releases/releases/tag/v0.1.8).
+*The companion gallery in the development build. Choose a partner by how she thinks or invite a fresh reader to try your work.* [Character artist ZipZipPipe](https://www.pixiv.net/users/18604994) · [DeepSeek character and illustration credits](https://www.bilibili.com/video/BV1tE9XBbErS/)
 
-## What can a page explain?
+[Download the desktop app](https://github.com/ababdotai/seatora-releases/releases/latest) · [User guide](#user-guide) · [Developer guide](#developer-guide) · [中文](README.zh-CN.md) · [Feedback](https://github.com/ababdotai/seatora-releases/issues)
 
-Imagine explaining a job queue to a new teammate. “The server immediately acknowledges the request” sounds reassuring. How long until the work is actually done? Give Seatora your notes and ask a companion to make a page where readers can predict the answer, then change the queue length to test it.
+## User guide
 
-| Jobs ahead | Acknowledged | My job starts | My job finishes |
-| --- | --- | --- | --- |
-| 0 | Around 0 s | 0 s | 2 s |
-| 3 | Around 0 s | 6 s | 8 s |
+### Start with a question
 
-Assume one worker, two seconds per job, and negligible transport and enqueue times. Three extra jobs barely change the acknowledgment time, yet completion moves six seconds later.
+1. Open **连接设置** and connect a model API, or use a locally signed-in Codex (GPT) or Claude Code (Claude). Test the connection and save it. The test sends a short question and may incur a small charge.
+2. Start a discussion and pick a **Creator** to host. You can leave the title blank. Paste your material or attach a file and tell your companion who will read it and what you want them to understand.
+3. Ask for a page, or select **用讨论创作网页** from the room menu. The Creator can clarify the audience with an interactive card. Open the result beside the conversation. **作品** holds the room’s works and versions. A link in a message opens the version it introduced, which you can revise.
 
-![The Seatora desktop app showing the original discussion, a DeepSeek creation and its interactive quiz side by side. The interface shown is in Chinese.](assets/workspace.webp)
+![A discussion beside a working queue simulation, showing why the fourth job finishes at eight seconds](docs/screenshots/queue-workspace.png)
 
-## Getting started
+*Ask a new engineer to predict when their job will finish, then change the number of jobs ahead. The acknowledgment stays immediate while the completion time changes.*
 
-1. **Connect a companion.** Open connection settings (连接设置) and configure a model API or a locally installed, signed-in Codex or Claude Code CLI. Start a discussion and pick a companion.
-2. **Bring your material.** Paste an idea, a Markdown passage or a technical brief. To build on an existing conversation, open its title menu and select 用讨论创作网页. Say who will read the page and what question they should be able to answer.
-3. **Try the page and revise it.** Open the work from a reply and test it beside the conversation. Select 修订此版本 on the version you want to change. The room’s shelf (作品) opens the latest version. The original message opens the version it introduced.
+**Interactive webpages are available today.** Video and live presentations are future creative formats. In a film, the camera could follow the job after its acknowledgment. In a live presentation, the speaker could pause there and ask the audience to predict what happens next.
 
-Try this as your first message:
+### Work with your companions
 
-> Make a page for an engineer learning about queues. One worker takes two seconds per job. Ask the reader when their job will finish with three jobs ahead. Then let them change the queue length and compare acknowledgment time with completion time.
-
-## What stays in a room?
-
-| In the room | What you can do |
+| What you want to do | How it works |
 | --- | --- |
-| **Companions** | Invite a second opinion with shared context, or ask someone to read independently. Turn on team mode to arrange roles for a particular turn. |
-| **Topics and notes** | Branch into a topic from a message. Save a reply as a note and find it again at the top of the room. |
-| **Works and versions** | Keep several pages in the same room. Each has its own revision history on the shelf. |
-| **Markdown export** | Use 导出讨论 in the title menu to take the written discussion with you. |
+| Pick a reader | The gallery has 12 companions. Invite up to six seats per room. A shared seat sees the public room history. An independent reader gets the current question and only the notes you chose. |
+| Let the group talk | Send to the room or use **@** for a specific reply. In the development build, **工具 → 群聊接话** uses OpenRouter and Perplexity Decider v1.3 to choose who answers, what they quote and when to stop. Expand **发言记录** to see the decisions. |
+| Assign work | Turn on **团队分工** for a proposed team. Reassign the creator, verifier or reader as needed. YOLO runs the agreed steps automatically. |
+| Ask a side question | Select text and choose **引用** to quote it in the main chat, **回复** to open a separate topic, or **摘记** to save a passage. |
+| Try an interactive answer | Ask for a ten-minute talk with adjustable timings. Edit steps, operate sliders and see local calculations. Submit your choices to the companion for another version. Each reply retains its own snapshot. |
+| Check evidence | Enable web search in Tools. Open a citation to read the source beside the discussion. Creator illustrations can use a configured OpenAI connection and are billed separately. |
+| Attach material | Paste screenshots or attach files, up to 32 MB per message. The delivery indicator shows whether the companion received the original, extracted text or only file information. |
+| Return to a thought | Click a tick beside the chat to jump to an earlier question. Search, sort, branch, export or delete rooms. Press Tab to accept a gray input suggestion. |
 
-## Development preview · Who speaks next?
+### Where your work lives
 
-The development build uses Perplexity Decider v1.3 through OpenRouter to coordinate a shared conversation. It chooses the first speaker, reads the reply, then decides whether another companion has a specific reason to speak. Each companion writes its own reply. The desktop installers linked above are still on v0.1.8.
+Discussions, notes, works and attachments are stored locally. Browser and desktop workspaces have separate databases. Your chosen model receives only the material allowed for that seat. A suggestion request includes the current draft and relevant excerpts. Group turn-taking sends OpenRouter the current question excerpt, seat roles and relevant replies. Web search sends keywords or the selected URL to DeepSeek. Keys entered in the UI stay in the local service’s memory. Use environment variables for persistent credentials.
 
-In one test, GPT drafted a sign telling people to take only food with a sharing label. DeepSeek asked who would supply the labels and where to find them. GPT revised the sign so owners could simply write “Take me” on the packaging. In the same room, a request for a single bread-themed cat name ended after one answer, *Pineapple Bun* (菠萝包).
-
-The preview requires an OpenRouter key. With **工具 → 群聊接话** enabled, send a message to at least two shared-context companions. Expand **发言记录** under your message to see who spoke, which words prompted a follow-up, and why the exchange ended. An ordinary discussion allows up to three AI turns per message. You can also ask each companion to answer once or use **@** to choose a recipient yourself.
-
-## Install and update
+### Install and update
 
 Download an installer from the assets on the [latest release](https://github.com/ababdotai/seatora-releases/releases/latest).
 
@@ -75,8 +56,73 @@ Seatora checks on each launch and every 24 hours while running. Click the circul
 
 <br clear="all">
 
-## Where does my work go?
+## Developer guide
 
-Discussions, notes and generated pages live in a local database on your computer. When you ask for a reply or a page, relevant context goes to your selected model service or local CLI. If you enable web search or image generation, those services receive the search query or illustration prompt. Downloading Seatora requires no account. Your model provider determines its own account requirements and charges.
+### Run from source
 
-When input suggestions are enabled, the prediction model receives your draft and relevant excerpts from the current chat or thread. In the development preview, group turn-taking also sends OpenRouter an excerpt of the current question, the candidate speakers’ roles and relevant AI reply excerpts. You can turn group turn-taking off in Tools.
+Run these commands in a Seatora source checkout with Node.js 22.13 or later. This distribution repository hosts the desktop installers.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the workbench on port 5178. Vite proxies the local API on port 4318. Run `npm run desktop` for Electron or stop development services and run `npm run build` followed by `npm start` for the production web build. With the local API running, create the example pictured above and open its work card from the recent rooms list. The example runs offline.
+
+```sh
+curl -X POST http://127.0.0.1:4318/api/rooms \
+  -H 'Content-Type: application/json' -H 'X-Seatora: local' \
+  -d '{"example":"queue"}'
+```
+
+### Roles, artifacts and chat
+
+The Creator receives the author’s intent, source material and audience. Seatora validates the resulting page description and renders HTML, CSS and JavaScript. The bundled UI/UX Pro Max design library uses Python 3. Each version records the design and illustration choices actually used.
+
+A Fresh Eyes Audience works only from reader-visible material and an audience profile. A Verifier checks specific claims against authorized evidence. A Reviser takes feedback and the permitted scope of change. One Creator can finish a work alone. Reader-led explanations, block-level collaborative annotation and an activity feed are design directions.
+
+Seatora streams A2UI component updates into the current reply and sends standard actions to the originating seat. Each revision appears in a new reply. In a shared chat the development build runs a turn-taking decision after each actual answer, ordinarily allowing up to three companion turns per user message. If the user asks everyone to respond, each may answer once. Without the decision service, seats respond in order. With a configured key, `node scripts/check-discussion-floor.mjs` runs eight conversations against the real decider.
+
+### Models, tools and local data
+
+OpenAI-compatible and Anthropic Messages connections support streamed replies. Use HTTPS for remote endpoints. Copy `.env.example` to `.env` in a source checkout or export credentials before launch. Existing process variables take precedence. The macOS app reads exported settings from the interactive login shell. Restart after changing variables, then test and save the selected model.
+
+<details>
+<summary>Provider key names in lookup order</summary>
+
+| Service | Preferred variable | Aliases |
+
+| --- | --- | --- |
+| GPT | `OPENAI_API_KEY` | `GPT_API_KEY`, `CHATGPT_API_KEY`, `OPENAI_KEY`, `OPENAI_APIKEY`, `GPT_KEY` |
+| Claude | `ANTHROPIC_API_KEY` | `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_API_KEY`, `ANTHROPIC_KEY`, `ANTHROPIC_APIKEY`, `CLAUDE_KEY` |
+| Gemini | `GOOGLE_API_KEY` | `GEMINI_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `GEMINI_KEY`, `GEMINI_APIKEY` |
+| DeepSeek | `DEEPSEEK_API_KEY` | `DEEP_SEEK_API_KEY`, `DEEPSEEK_KEY`, `DEEPSEEK_APIKEY` |
+| Qwen | `DASHSCOPE_API_KEY` | `ALIBABA_API_KEY`, `QWEN_API_KEY`, `DASHSCOPE_KEY`, `DASHSCOPE_APIKEY`, `QWEN_KEY` |
+| Zhipu China | `ZAI_API_KEY` | `ZHIPUAI_API_KEY`, `ZHIPU_API_KEY`, `BIGMODEL_API_KEY`, `GLM_API_KEY`, `GLM_KEY`, `GLM_APIKEY` |
+| Kimi · Moonshot | `MOONSHOT_API_KEY` | `MOONSHOTAI_API_KEY`, `MOONSHOT_KEY`, `MOONSHOT_APIKEY` |
+| Seed | `ARK_API_KEY` | `VOLCANO_ENGINE_API_KEY`, `VOLCENGINE_API_KEY`, `DOUBAO_API_KEY`, `ARK_APIKEY`, `DOUBAO_KEY` |
+| MiniMax | `MINIMAX_API_KEY` | `MINI_MAX_API_KEY`, `MINIMAX_KEY`, `MINIMAX_APIKEY` |
+| Grok | `XAI_API_KEY` | `GROK_API_KEY`, `XAI_KEY`, `XAI_APIKEY`, `GROK_KEY` |
+| Meta | `MODEL_API_KEY` | `META_MODEL_API_KEY`, `MUSE_SPARK_API_KEY` |
+| Mistral | `MISTRAL_API_KEY` | `MISTRALAI_API_KEY`, `MISTRAL_KEY`, `MISTRAL_APIKEY` |
+| Kimi Coding | `KIMI_API_KEY` | `KIMI_CODE_API_KEY`, `KIMI_CODING_API_KEY` |
+| OpenRouter | `OPENROUTER_API_KEY` | `OPENROUTER_KEY`, `OPENROUTER_APIKEY`, `OPEN_ROUTER_API_KEY` |
+| ZenMux | `ZENMUX_API_KEY` | `ZENMUX_KEY`, `ZENMUX_APIKEY`, `ZEN_MUX_API_KEY` |
+| SiliconFlow | `SILICONFLOW_API_KEY` | `SILICONFLOW_KEY`, `SILICONFLOW_APIKEY`, `SILICON_FLOW_API_KEY` |
+
+</details>
+
+Web search uses the dedicated search key or a matching official DeepSeek connection. Group turn-taking uses an OpenRouter connection or `OPENROUTER_API_KEY`. Illustrations use an official OpenAI connection or `OPENAI_API_KEY`. You can also sign into `claude` or `codex` locally and pick that client in connection settings. Each CLI call uses an isolated working directory and the seat’s permitted context.
+
+The web database lives in `.data/seatora.sqlite`. Set `SEATORA_DATA_DIR` to override it. The desktop app uses Electron’s `userData/workspace`. Stop the service before backing up the full directory. Search and model requests support HTTP/HTTPS proxy variables, `NO_PROXY` and macOS system proxies. The local API checks Host, Origin and a mutation header and is intended for a single local user.
+
+### Test and distribute
+
+```sh
+npm test
+npm run build
+npm run test:e2e
+npm run test:desktop
+```
+
+API and browser tests use local fixtures. Desktop updates use a tagged GitHub release, installer size and SHA-256. Generate `seatora-update.json` with `scripts/release-manifest.mjs` from the final installers and include it in the same release.
